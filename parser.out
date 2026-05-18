@@ -1,0 +1,3125 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> start
+Rule 1     start -> PROGRAM MAIN LKEY statement RKEY
+Rule 2     statement -> statement instruction
+Rule 3     statement -> instruction
+Rule 4     instruction -> declaration
+Rule 5     instruction -> assignation
+Rule 6     instruction -> write_func
+Rule 7     instruction -> if_else_func
+Rule 8     instruction -> if_func
+Rule 9     instruction -> while_func
+Rule 10    instruction -> for_func
+Rule 11    instruction -> incr_decr
+Rule 12    declaration -> type variable_list SEMICOLON
+Rule 13    type -> INT
+Rule 14    type -> FLOAT
+Rule 15    type -> BOOL
+Rule 16    type -> DOUBLE
+Rule 17    type -> STRING
+Rule 18    type -> CHAR
+Rule 19    variable_list -> IDENT
+Rule 20    variable_list -> variable_list COMMA IDENT
+Rule 21    assignation -> IDENT ASSIGN expression SEMICOLON
+Rule 22    assignation_for -> IDENT ASSIGN expression
+Rule 23    write_func -> WRITE LPAREN expression RPAREN SEMICOLON
+Rule 24    if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY
+Rule 25    if_func -> IF LPAREN expression RPAREN LKEY statement RKEY
+Rule 26    while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY
+Rule 27    for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY
+Rule 28    incr_decr -> factor PLUSPLUS SEMICOLON
+Rule 29    incr_decr -> factor MINUSMINUS SEMICOLON
+Rule 30    incr_decr_for -> factor PLUSPLUS
+Rule 31    incr_decr_for -> factor MINUSMINUS
+Rule 32    expression -> expression OR relational
+Rule 33    expression -> expression AND relational
+Rule 34    expression -> relational
+Rule 35    relational -> relational GREATER additive
+Rule 36    relational -> relational LESS additive
+Rule 37    relational -> relational EQUALTO additive
+Rule 38    relational -> relational DIFFERENT additive
+Rule 39    relational -> relational EQGREATER additive
+Rule 40    relational -> relational EQLESS additive
+Rule 41    relational -> additive
+Rule 42    additive -> additive PLUS mult
+Rule 43    additive -> additive MINUS mult
+Rule 44    additive -> mult
+Rule 45    mult -> mult TIMES factor
+Rule 46    mult -> mult DIVIDE factor
+Rule 47    mult -> factor
+Rule 48    factor -> IDENT
+Rule 49    factor -> INTNUMBER
+Rule 50    factor -> FLOATNUMBER
+Rule 51    factor -> DOUBLENUMBER
+Rule 52    factor -> BOOLVALUE
+Rule 53    factor -> STRINGCHAIN
+Rule 54    factor -> CHAR
+Rule 55    factor -> INTNEGATIVENUMBER
+Rule 56    factor -> FLOATNEGATIVENUMBER
+Rule 57    factor -> DOUBLENEGATIVENUMBER
+Rule 58    factor -> LPAREN expression RPAREN
+
+Terminals, with rules where they appear
+
+AND                  : 33
+ASSIGN               : 21 22
+BOOL                 : 15
+BOOLVALUE            : 52
+CHAR                 : 18 54
+COMMA                : 20
+DIFFERENT            : 38
+DIVIDE               : 46
+DOUBLE               : 16
+DOUBLENEGATIVENUMBER : 57
+DOUBLENUMBER         : 51
+ELSE                 : 24
+EQGREATER            : 39
+EQLESS               : 40
+EQUALTO              : 37
+FLOAT                : 14
+FLOATNEGATIVENUMBER  : 56
+FLOATNUMBER          : 50
+FOR                  : 27
+GREATER              : 35
+IDENT                : 19 20 21 22 48
+IF                   : 24 25
+INT                  : 13
+INTNEGATIVENUMBER    : 55
+INTNUMBER            : 49
+LESS                 : 36
+LKEY                 : 1 24 24 25 26 27
+LPAREN               : 23 24 25 26 27 58
+MAIN                 : 1
+MINUS                : 43
+MINUSMINUS           : 29 31
+OR                   : 32
+PLUS                 : 42
+PLUSPLUS             : 28 30
+PROGRAM              : 1
+RKEY                 : 1 24 24 25 26 27
+RPAREN               : 23 24 25 26 27 58
+SEMICOLON            : 12 21 23 27 27 28 29
+STRING               : 17
+STRINGCHAIN          : 53
+TIMES                : 45
+WHILE                : 26
+WRITE                : 23
+error                : 
+
+Nonterminals, with rules where they appear
+
+additive             : 35 36 37 38 39 40 41 42 43
+assignation          : 5
+assignation_for      : 27
+declaration          : 4
+expression           : 21 22 23 24 25 26 27 32 33 58
+factor               : 28 29 30 31 45 46 47
+for_func             : 10
+if_else_func         : 7
+if_func              : 8
+incr_decr            : 11
+incr_decr_for        : 27
+instruction          : 2 3
+mult                 : 42 43 44 45 46
+relational           : 32 33 34 35 36 37 38 39 40
+start                : 0
+statement            : 1 2 24 24 25 26 27
+type                 : 12
+variable_list        : 12 20
+while_func           : 9
+write_func           : 6
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . start
+    (1) start -> . PROGRAM MAIN LKEY statement RKEY
+
+    PROGRAM         shift and go to state 2
+
+    start                          shift and go to state 1
+
+state 1
+
+    (0) S' -> start .
+
+
+
+state 2
+
+    (1) start -> PROGRAM . MAIN LKEY statement RKEY
+
+    MAIN            shift and go to state 3
+
+
+state 3
+
+    (1) start -> PROGRAM MAIN . LKEY statement RKEY
+
+    LKEY            shift and go to state 4
+
+
+state 4
+
+    (1) start -> PROGRAM MAIN LKEY . statement RKEY
+    (2) statement -> . statement instruction
+    (3) statement -> . instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignation
+    (6) instruction -> . write_func
+    (7) instruction -> . if_else_func
+    (8) instruction -> . if_func
+    (9) instruction -> . while_func
+    (10) instruction -> . for_func
+    (11) instruction -> . incr_decr
+    (12) declaration -> . type variable_list SEMICOLON
+    (21) assignation -> . IDENT ASSIGN expression SEMICOLON
+    (23) write_func -> . WRITE LPAREN expression RPAREN SEMICOLON
+    (24) if_else_func -> . IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY
+    (25) if_func -> . IF LPAREN expression RPAREN LKEY statement RKEY
+    (26) while_func -> . WHILE LPAREN expression RPAREN LKEY statement RKEY
+    (27) for_func -> . FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY
+    (28) incr_decr -> . factor PLUSPLUS SEMICOLON
+    (29) incr_decr -> . factor MINUSMINUS SEMICOLON
+    (13) type -> . INT
+    (14) type -> . FLOAT
+    (15) type -> . BOOL
+    (16) type -> . DOUBLE
+    (17) type -> . STRING
+    (18) type -> . CHAR
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 16
+    WRITE           shift and go to state 17
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    INT             shift and go to state 23
+    FLOAT           shift and go to state 24
+    BOOL            shift and go to state 25
+    DOUBLE          shift and go to state 26
+    STRING          shift and go to state 27
+    CHAR            shift and go to state 28
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    statement                      shift and go to state 5
+    instruction                    shift and go to state 6
+    declaration                    shift and go to state 7
+    assignation                    shift and go to state 8
+    write_func                     shift and go to state 9
+    if_else_func                   shift and go to state 10
+    if_func                        shift and go to state 11
+    while_func                     shift and go to state 12
+    for_func                       shift and go to state 13
+    incr_decr                      shift and go to state 14
+    type                           shift and go to state 15
+    factor                         shift and go to state 22
+
+state 5
+
+    (1) start -> PROGRAM MAIN LKEY statement . RKEY
+    (2) statement -> statement . instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignation
+    (6) instruction -> . write_func
+    (7) instruction -> . if_else_func
+    (8) instruction -> . if_func
+    (9) instruction -> . while_func
+    (10) instruction -> . for_func
+    (11) instruction -> . incr_decr
+    (12) declaration -> . type variable_list SEMICOLON
+    (21) assignation -> . IDENT ASSIGN expression SEMICOLON
+    (23) write_func -> . WRITE LPAREN expression RPAREN SEMICOLON
+    (24) if_else_func -> . IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY
+    (25) if_func -> . IF LPAREN expression RPAREN LKEY statement RKEY
+    (26) while_func -> . WHILE LPAREN expression RPAREN LKEY statement RKEY
+    (27) for_func -> . FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY
+    (28) incr_decr -> . factor PLUSPLUS SEMICOLON
+    (29) incr_decr -> . factor MINUSMINUS SEMICOLON
+    (13) type -> . INT
+    (14) type -> . FLOAT
+    (15) type -> . BOOL
+    (16) type -> . DOUBLE
+    (17) type -> . STRING
+    (18) type -> . CHAR
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    RKEY            shift and go to state 37
+    IDENT           shift and go to state 16
+    WRITE           shift and go to state 17
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    INT             shift and go to state 23
+    FLOAT           shift and go to state 24
+    BOOL            shift and go to state 25
+    DOUBLE          shift and go to state 26
+    STRING          shift and go to state 27
+    CHAR            shift and go to state 28
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    instruction                    shift and go to state 38
+    declaration                    shift and go to state 7
+    assignation                    shift and go to state 8
+    write_func                     shift and go to state 9
+    if_else_func                   shift and go to state 10
+    if_func                        shift and go to state 11
+    while_func                     shift and go to state 12
+    for_func                       shift and go to state 13
+    incr_decr                      shift and go to state 14
+    type                           shift and go to state 15
+    factor                         shift and go to state 22
+
+state 6
+
+    (3) statement -> instruction .
+
+    RKEY            reduce using rule 3 (statement -> instruction .)
+    IDENT           reduce using rule 3 (statement -> instruction .)
+    WRITE           reduce using rule 3 (statement -> instruction .)
+    IF              reduce using rule 3 (statement -> instruction .)
+    WHILE           reduce using rule 3 (statement -> instruction .)
+    FOR             reduce using rule 3 (statement -> instruction .)
+    INT             reduce using rule 3 (statement -> instruction .)
+    FLOAT           reduce using rule 3 (statement -> instruction .)
+    BOOL            reduce using rule 3 (statement -> instruction .)
+    DOUBLE          reduce using rule 3 (statement -> instruction .)
+    STRING          reduce using rule 3 (statement -> instruction .)
+    CHAR            reduce using rule 3 (statement -> instruction .)
+    INTNUMBER       reduce using rule 3 (statement -> instruction .)
+    FLOATNUMBER     reduce using rule 3 (statement -> instruction .)
+    DOUBLENUMBER    reduce using rule 3 (statement -> instruction .)
+    BOOLVALUE       reduce using rule 3 (statement -> instruction .)
+    STRINGCHAIN     reduce using rule 3 (statement -> instruction .)
+    INTNEGATIVENUMBER reduce using rule 3 (statement -> instruction .)
+    FLOATNEGATIVENUMBER reduce using rule 3 (statement -> instruction .)
+    DOUBLENEGATIVENUMBER reduce using rule 3 (statement -> instruction .)
+    LPAREN          reduce using rule 3 (statement -> instruction .)
+
+
+state 7
+
+    (4) instruction -> declaration .
+
+    RKEY            reduce using rule 4 (instruction -> declaration .)
+    IDENT           reduce using rule 4 (instruction -> declaration .)
+    WRITE           reduce using rule 4 (instruction -> declaration .)
+    IF              reduce using rule 4 (instruction -> declaration .)
+    WHILE           reduce using rule 4 (instruction -> declaration .)
+    FOR             reduce using rule 4 (instruction -> declaration .)
+    INT             reduce using rule 4 (instruction -> declaration .)
+    FLOAT           reduce using rule 4 (instruction -> declaration .)
+    BOOL            reduce using rule 4 (instruction -> declaration .)
+    DOUBLE          reduce using rule 4 (instruction -> declaration .)
+    STRING          reduce using rule 4 (instruction -> declaration .)
+    CHAR            reduce using rule 4 (instruction -> declaration .)
+    INTNUMBER       reduce using rule 4 (instruction -> declaration .)
+    FLOATNUMBER     reduce using rule 4 (instruction -> declaration .)
+    DOUBLENUMBER    reduce using rule 4 (instruction -> declaration .)
+    BOOLVALUE       reduce using rule 4 (instruction -> declaration .)
+    STRINGCHAIN     reduce using rule 4 (instruction -> declaration .)
+    INTNEGATIVENUMBER reduce using rule 4 (instruction -> declaration .)
+    FLOATNEGATIVENUMBER reduce using rule 4 (instruction -> declaration .)
+    DOUBLENEGATIVENUMBER reduce using rule 4 (instruction -> declaration .)
+    LPAREN          reduce using rule 4 (instruction -> declaration .)
+
+
+state 8
+
+    (5) instruction -> assignation .
+
+    RKEY            reduce using rule 5 (instruction -> assignation .)
+    IDENT           reduce using rule 5 (instruction -> assignation .)
+    WRITE           reduce using rule 5 (instruction -> assignation .)
+    IF              reduce using rule 5 (instruction -> assignation .)
+    WHILE           reduce using rule 5 (instruction -> assignation .)
+    FOR             reduce using rule 5 (instruction -> assignation .)
+    INT             reduce using rule 5 (instruction -> assignation .)
+    FLOAT           reduce using rule 5 (instruction -> assignation .)
+    BOOL            reduce using rule 5 (instruction -> assignation .)
+    DOUBLE          reduce using rule 5 (instruction -> assignation .)
+    STRING          reduce using rule 5 (instruction -> assignation .)
+    CHAR            reduce using rule 5 (instruction -> assignation .)
+    INTNUMBER       reduce using rule 5 (instruction -> assignation .)
+    FLOATNUMBER     reduce using rule 5 (instruction -> assignation .)
+    DOUBLENUMBER    reduce using rule 5 (instruction -> assignation .)
+    BOOLVALUE       reduce using rule 5 (instruction -> assignation .)
+    STRINGCHAIN     reduce using rule 5 (instruction -> assignation .)
+    INTNEGATIVENUMBER reduce using rule 5 (instruction -> assignation .)
+    FLOATNEGATIVENUMBER reduce using rule 5 (instruction -> assignation .)
+    DOUBLENEGATIVENUMBER reduce using rule 5 (instruction -> assignation .)
+    LPAREN          reduce using rule 5 (instruction -> assignation .)
+
+
+state 9
+
+    (6) instruction -> write_func .
+
+    RKEY            reduce using rule 6 (instruction -> write_func .)
+    IDENT           reduce using rule 6 (instruction -> write_func .)
+    WRITE           reduce using rule 6 (instruction -> write_func .)
+    IF              reduce using rule 6 (instruction -> write_func .)
+    WHILE           reduce using rule 6 (instruction -> write_func .)
+    FOR             reduce using rule 6 (instruction -> write_func .)
+    INT             reduce using rule 6 (instruction -> write_func .)
+    FLOAT           reduce using rule 6 (instruction -> write_func .)
+    BOOL            reduce using rule 6 (instruction -> write_func .)
+    DOUBLE          reduce using rule 6 (instruction -> write_func .)
+    STRING          reduce using rule 6 (instruction -> write_func .)
+    CHAR            reduce using rule 6 (instruction -> write_func .)
+    INTNUMBER       reduce using rule 6 (instruction -> write_func .)
+    FLOATNUMBER     reduce using rule 6 (instruction -> write_func .)
+    DOUBLENUMBER    reduce using rule 6 (instruction -> write_func .)
+    BOOLVALUE       reduce using rule 6 (instruction -> write_func .)
+    STRINGCHAIN     reduce using rule 6 (instruction -> write_func .)
+    INTNEGATIVENUMBER reduce using rule 6 (instruction -> write_func .)
+    FLOATNEGATIVENUMBER reduce using rule 6 (instruction -> write_func .)
+    DOUBLENEGATIVENUMBER reduce using rule 6 (instruction -> write_func .)
+    LPAREN          reduce using rule 6 (instruction -> write_func .)
+
+
+state 10
+
+    (7) instruction -> if_else_func .
+
+    RKEY            reduce using rule 7 (instruction -> if_else_func .)
+    IDENT           reduce using rule 7 (instruction -> if_else_func .)
+    WRITE           reduce using rule 7 (instruction -> if_else_func .)
+    IF              reduce using rule 7 (instruction -> if_else_func .)
+    WHILE           reduce using rule 7 (instruction -> if_else_func .)
+    FOR             reduce using rule 7 (instruction -> if_else_func .)
+    INT             reduce using rule 7 (instruction -> if_else_func .)
+    FLOAT           reduce using rule 7 (instruction -> if_else_func .)
+    BOOL            reduce using rule 7 (instruction -> if_else_func .)
+    DOUBLE          reduce using rule 7 (instruction -> if_else_func .)
+    STRING          reduce using rule 7 (instruction -> if_else_func .)
+    CHAR            reduce using rule 7 (instruction -> if_else_func .)
+    INTNUMBER       reduce using rule 7 (instruction -> if_else_func .)
+    FLOATNUMBER     reduce using rule 7 (instruction -> if_else_func .)
+    DOUBLENUMBER    reduce using rule 7 (instruction -> if_else_func .)
+    BOOLVALUE       reduce using rule 7 (instruction -> if_else_func .)
+    STRINGCHAIN     reduce using rule 7 (instruction -> if_else_func .)
+    INTNEGATIVENUMBER reduce using rule 7 (instruction -> if_else_func .)
+    FLOATNEGATIVENUMBER reduce using rule 7 (instruction -> if_else_func .)
+    DOUBLENEGATIVENUMBER reduce using rule 7 (instruction -> if_else_func .)
+    LPAREN          reduce using rule 7 (instruction -> if_else_func .)
+
+
+state 11
+
+    (8) instruction -> if_func .
+
+    RKEY            reduce using rule 8 (instruction -> if_func .)
+    IDENT           reduce using rule 8 (instruction -> if_func .)
+    WRITE           reduce using rule 8 (instruction -> if_func .)
+    IF              reduce using rule 8 (instruction -> if_func .)
+    WHILE           reduce using rule 8 (instruction -> if_func .)
+    FOR             reduce using rule 8 (instruction -> if_func .)
+    INT             reduce using rule 8 (instruction -> if_func .)
+    FLOAT           reduce using rule 8 (instruction -> if_func .)
+    BOOL            reduce using rule 8 (instruction -> if_func .)
+    DOUBLE          reduce using rule 8 (instruction -> if_func .)
+    STRING          reduce using rule 8 (instruction -> if_func .)
+    CHAR            reduce using rule 8 (instruction -> if_func .)
+    INTNUMBER       reduce using rule 8 (instruction -> if_func .)
+    FLOATNUMBER     reduce using rule 8 (instruction -> if_func .)
+    DOUBLENUMBER    reduce using rule 8 (instruction -> if_func .)
+    BOOLVALUE       reduce using rule 8 (instruction -> if_func .)
+    STRINGCHAIN     reduce using rule 8 (instruction -> if_func .)
+    INTNEGATIVENUMBER reduce using rule 8 (instruction -> if_func .)
+    FLOATNEGATIVENUMBER reduce using rule 8 (instruction -> if_func .)
+    DOUBLENEGATIVENUMBER reduce using rule 8 (instruction -> if_func .)
+    LPAREN          reduce using rule 8 (instruction -> if_func .)
+
+
+state 12
+
+    (9) instruction -> while_func .
+
+    RKEY            reduce using rule 9 (instruction -> while_func .)
+    IDENT           reduce using rule 9 (instruction -> while_func .)
+    WRITE           reduce using rule 9 (instruction -> while_func .)
+    IF              reduce using rule 9 (instruction -> while_func .)
+    WHILE           reduce using rule 9 (instruction -> while_func .)
+    FOR             reduce using rule 9 (instruction -> while_func .)
+    INT             reduce using rule 9 (instruction -> while_func .)
+    FLOAT           reduce using rule 9 (instruction -> while_func .)
+    BOOL            reduce using rule 9 (instruction -> while_func .)
+    DOUBLE          reduce using rule 9 (instruction -> while_func .)
+    STRING          reduce using rule 9 (instruction -> while_func .)
+    CHAR            reduce using rule 9 (instruction -> while_func .)
+    INTNUMBER       reduce using rule 9 (instruction -> while_func .)
+    FLOATNUMBER     reduce using rule 9 (instruction -> while_func .)
+    DOUBLENUMBER    reduce using rule 9 (instruction -> while_func .)
+    BOOLVALUE       reduce using rule 9 (instruction -> while_func .)
+    STRINGCHAIN     reduce using rule 9 (instruction -> while_func .)
+    INTNEGATIVENUMBER reduce using rule 9 (instruction -> while_func .)
+    FLOATNEGATIVENUMBER reduce using rule 9 (instruction -> while_func .)
+    DOUBLENEGATIVENUMBER reduce using rule 9 (instruction -> while_func .)
+    LPAREN          reduce using rule 9 (instruction -> while_func .)
+
+
+state 13
+
+    (10) instruction -> for_func .
+
+    RKEY            reduce using rule 10 (instruction -> for_func .)
+    IDENT           reduce using rule 10 (instruction -> for_func .)
+    WRITE           reduce using rule 10 (instruction -> for_func .)
+    IF              reduce using rule 10 (instruction -> for_func .)
+    WHILE           reduce using rule 10 (instruction -> for_func .)
+    FOR             reduce using rule 10 (instruction -> for_func .)
+    INT             reduce using rule 10 (instruction -> for_func .)
+    FLOAT           reduce using rule 10 (instruction -> for_func .)
+    BOOL            reduce using rule 10 (instruction -> for_func .)
+    DOUBLE          reduce using rule 10 (instruction -> for_func .)
+    STRING          reduce using rule 10 (instruction -> for_func .)
+    CHAR            reduce using rule 10 (instruction -> for_func .)
+    INTNUMBER       reduce using rule 10 (instruction -> for_func .)
+    FLOATNUMBER     reduce using rule 10 (instruction -> for_func .)
+    DOUBLENUMBER    reduce using rule 10 (instruction -> for_func .)
+    BOOLVALUE       reduce using rule 10 (instruction -> for_func .)
+    STRINGCHAIN     reduce using rule 10 (instruction -> for_func .)
+    INTNEGATIVENUMBER reduce using rule 10 (instruction -> for_func .)
+    FLOATNEGATIVENUMBER reduce using rule 10 (instruction -> for_func .)
+    DOUBLENEGATIVENUMBER reduce using rule 10 (instruction -> for_func .)
+    LPAREN          reduce using rule 10 (instruction -> for_func .)
+
+
+state 14
+
+    (11) instruction -> incr_decr .
+
+    RKEY            reduce using rule 11 (instruction -> incr_decr .)
+    IDENT           reduce using rule 11 (instruction -> incr_decr .)
+    WRITE           reduce using rule 11 (instruction -> incr_decr .)
+    IF              reduce using rule 11 (instruction -> incr_decr .)
+    WHILE           reduce using rule 11 (instruction -> incr_decr .)
+    FOR             reduce using rule 11 (instruction -> incr_decr .)
+    INT             reduce using rule 11 (instruction -> incr_decr .)
+    FLOAT           reduce using rule 11 (instruction -> incr_decr .)
+    BOOL            reduce using rule 11 (instruction -> incr_decr .)
+    DOUBLE          reduce using rule 11 (instruction -> incr_decr .)
+    STRING          reduce using rule 11 (instruction -> incr_decr .)
+    CHAR            reduce using rule 11 (instruction -> incr_decr .)
+    INTNUMBER       reduce using rule 11 (instruction -> incr_decr .)
+    FLOATNUMBER     reduce using rule 11 (instruction -> incr_decr .)
+    DOUBLENUMBER    reduce using rule 11 (instruction -> incr_decr .)
+    BOOLVALUE       reduce using rule 11 (instruction -> incr_decr .)
+    STRINGCHAIN     reduce using rule 11 (instruction -> incr_decr .)
+    INTNEGATIVENUMBER reduce using rule 11 (instruction -> incr_decr .)
+    FLOATNEGATIVENUMBER reduce using rule 11 (instruction -> incr_decr .)
+    DOUBLENEGATIVENUMBER reduce using rule 11 (instruction -> incr_decr .)
+    LPAREN          reduce using rule 11 (instruction -> incr_decr .)
+
+
+state 15
+
+    (12) declaration -> type . variable_list SEMICOLON
+    (19) variable_list -> . IDENT
+    (20) variable_list -> . variable_list COMMA IDENT
+
+    IDENT           shift and go to state 40
+
+    variable_list                  shift and go to state 39
+
+state 16
+
+    (21) assignation -> IDENT . ASSIGN expression SEMICOLON
+    (48) factor -> IDENT .
+
+    ASSIGN          shift and go to state 41
+    PLUSPLUS        reduce using rule 48 (factor -> IDENT .)
+    MINUSMINUS      reduce using rule 48 (factor -> IDENT .)
+
+
+state 17
+
+    (23) write_func -> WRITE . LPAREN expression RPAREN SEMICOLON
+
+    LPAREN          shift and go to state 42
+
+
+state 18
+
+    (58) factor -> LPAREN . expression RPAREN
+    (32) expression -> . expression OR relational
+    (33) expression -> . expression AND relational
+    (34) expression -> . relational
+    (35) relational -> . relational GREATER additive
+    (36) relational -> . relational LESS additive
+    (37) relational -> . relational EQUALTO additive
+    (38) relational -> . relational DIFFERENT additive
+    (39) relational -> . relational EQGREATER additive
+    (40) relational -> . relational EQLESS additive
+    (41) relational -> . additive
+    (42) additive -> . additive PLUS mult
+    (43) additive -> . additive MINUS mult
+    (44) additive -> . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    expression                     shift and go to state 43
+    relational                     shift and go to state 44
+    additive                       shift and go to state 45
+    mult                           shift and go to state 46
+    factor                         shift and go to state 47
+
+state 19
+
+    (24) if_else_func -> IF . LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY
+    (25) if_func -> IF . LPAREN expression RPAREN LKEY statement RKEY
+
+    LPAREN          shift and go to state 50
+
+
+state 20
+
+    (26) while_func -> WHILE . LPAREN expression RPAREN LKEY statement RKEY
+
+    LPAREN          shift and go to state 51
+
+
+state 21
+
+    (27) for_func -> FOR . LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY
+
+    LPAREN          shift and go to state 52
+
+
+state 22
+
+    (28) incr_decr -> factor . PLUSPLUS SEMICOLON
+    (29) incr_decr -> factor . MINUSMINUS SEMICOLON
+
+    PLUSPLUS        shift and go to state 53
+    MINUSMINUS      shift and go to state 54
+
+
+state 23
+
+    (13) type -> INT .
+
+    IDENT           reduce using rule 13 (type -> INT .)
+
+
+state 24
+
+    (14) type -> FLOAT .
+
+    IDENT           reduce using rule 14 (type -> FLOAT .)
+
+
+state 25
+
+    (15) type -> BOOL .
+
+    IDENT           reduce using rule 15 (type -> BOOL .)
+
+
+state 26
+
+    (16) type -> DOUBLE .
+
+    IDENT           reduce using rule 16 (type -> DOUBLE .)
+
+
+state 27
+
+    (17) type -> STRING .
+
+    IDENT           reduce using rule 17 (type -> STRING .)
+
+
+state 28
+
+    (18) type -> CHAR .
+    (54) factor -> CHAR .
+
+    IDENT           reduce using rule 18 (type -> CHAR .)
+    PLUSPLUS        reduce using rule 54 (factor -> CHAR .)
+    MINUSMINUS      reduce using rule 54 (factor -> CHAR .)
+
+
+state 29
+
+    (49) factor -> INTNUMBER .
+
+    PLUSPLUS        reduce using rule 49 (factor -> INTNUMBER .)
+    MINUSMINUS      reduce using rule 49 (factor -> INTNUMBER .)
+    TIMES           reduce using rule 49 (factor -> INTNUMBER .)
+    DIVIDE          reduce using rule 49 (factor -> INTNUMBER .)
+    PLUS            reduce using rule 49 (factor -> INTNUMBER .)
+    MINUS           reduce using rule 49 (factor -> INTNUMBER .)
+    GREATER         reduce using rule 49 (factor -> INTNUMBER .)
+    LESS            reduce using rule 49 (factor -> INTNUMBER .)
+    EQUALTO         reduce using rule 49 (factor -> INTNUMBER .)
+    DIFFERENT       reduce using rule 49 (factor -> INTNUMBER .)
+    EQGREATER       reduce using rule 49 (factor -> INTNUMBER .)
+    EQLESS          reduce using rule 49 (factor -> INTNUMBER .)
+    RPAREN          reduce using rule 49 (factor -> INTNUMBER .)
+    OR              reduce using rule 49 (factor -> INTNUMBER .)
+    AND             reduce using rule 49 (factor -> INTNUMBER .)
+    SEMICOLON       reduce using rule 49 (factor -> INTNUMBER .)
+
+
+state 30
+
+    (50) factor -> FLOATNUMBER .
+
+    PLUSPLUS        reduce using rule 50 (factor -> FLOATNUMBER .)
+    MINUSMINUS      reduce using rule 50 (factor -> FLOATNUMBER .)
+    TIMES           reduce using rule 50 (factor -> FLOATNUMBER .)
+    DIVIDE          reduce using rule 50 (factor -> FLOATNUMBER .)
+    PLUS            reduce using rule 50 (factor -> FLOATNUMBER .)
+    MINUS           reduce using rule 50 (factor -> FLOATNUMBER .)
+    GREATER         reduce using rule 50 (factor -> FLOATNUMBER .)
+    LESS            reduce using rule 50 (factor -> FLOATNUMBER .)
+    EQUALTO         reduce using rule 50 (factor -> FLOATNUMBER .)
+    DIFFERENT       reduce using rule 50 (factor -> FLOATNUMBER .)
+    EQGREATER       reduce using rule 50 (factor -> FLOATNUMBER .)
+    EQLESS          reduce using rule 50 (factor -> FLOATNUMBER .)
+    RPAREN          reduce using rule 50 (factor -> FLOATNUMBER .)
+    OR              reduce using rule 50 (factor -> FLOATNUMBER .)
+    AND             reduce using rule 50 (factor -> FLOATNUMBER .)
+    SEMICOLON       reduce using rule 50 (factor -> FLOATNUMBER .)
+
+
+state 31
+
+    (51) factor -> DOUBLENUMBER .
+
+    PLUSPLUS        reduce using rule 51 (factor -> DOUBLENUMBER .)
+    MINUSMINUS      reduce using rule 51 (factor -> DOUBLENUMBER .)
+    TIMES           reduce using rule 51 (factor -> DOUBLENUMBER .)
+    DIVIDE          reduce using rule 51 (factor -> DOUBLENUMBER .)
+    PLUS            reduce using rule 51 (factor -> DOUBLENUMBER .)
+    MINUS           reduce using rule 51 (factor -> DOUBLENUMBER .)
+    GREATER         reduce using rule 51 (factor -> DOUBLENUMBER .)
+    LESS            reduce using rule 51 (factor -> DOUBLENUMBER .)
+    EQUALTO         reduce using rule 51 (factor -> DOUBLENUMBER .)
+    DIFFERENT       reduce using rule 51 (factor -> DOUBLENUMBER .)
+    EQGREATER       reduce using rule 51 (factor -> DOUBLENUMBER .)
+    EQLESS          reduce using rule 51 (factor -> DOUBLENUMBER .)
+    RPAREN          reduce using rule 51 (factor -> DOUBLENUMBER .)
+    OR              reduce using rule 51 (factor -> DOUBLENUMBER .)
+    AND             reduce using rule 51 (factor -> DOUBLENUMBER .)
+    SEMICOLON       reduce using rule 51 (factor -> DOUBLENUMBER .)
+
+
+state 32
+
+    (52) factor -> BOOLVALUE .
+
+    PLUSPLUS        reduce using rule 52 (factor -> BOOLVALUE .)
+    MINUSMINUS      reduce using rule 52 (factor -> BOOLVALUE .)
+    TIMES           reduce using rule 52 (factor -> BOOLVALUE .)
+    DIVIDE          reduce using rule 52 (factor -> BOOLVALUE .)
+    PLUS            reduce using rule 52 (factor -> BOOLVALUE .)
+    MINUS           reduce using rule 52 (factor -> BOOLVALUE .)
+    GREATER         reduce using rule 52 (factor -> BOOLVALUE .)
+    LESS            reduce using rule 52 (factor -> BOOLVALUE .)
+    EQUALTO         reduce using rule 52 (factor -> BOOLVALUE .)
+    DIFFERENT       reduce using rule 52 (factor -> BOOLVALUE .)
+    EQGREATER       reduce using rule 52 (factor -> BOOLVALUE .)
+    EQLESS          reduce using rule 52 (factor -> BOOLVALUE .)
+    RPAREN          reduce using rule 52 (factor -> BOOLVALUE .)
+    OR              reduce using rule 52 (factor -> BOOLVALUE .)
+    AND             reduce using rule 52 (factor -> BOOLVALUE .)
+    SEMICOLON       reduce using rule 52 (factor -> BOOLVALUE .)
+
+
+state 33
+
+    (53) factor -> STRINGCHAIN .
+
+    PLUSPLUS        reduce using rule 53 (factor -> STRINGCHAIN .)
+    MINUSMINUS      reduce using rule 53 (factor -> STRINGCHAIN .)
+    TIMES           reduce using rule 53 (factor -> STRINGCHAIN .)
+    DIVIDE          reduce using rule 53 (factor -> STRINGCHAIN .)
+    PLUS            reduce using rule 53 (factor -> STRINGCHAIN .)
+    MINUS           reduce using rule 53 (factor -> STRINGCHAIN .)
+    GREATER         reduce using rule 53 (factor -> STRINGCHAIN .)
+    LESS            reduce using rule 53 (factor -> STRINGCHAIN .)
+    EQUALTO         reduce using rule 53 (factor -> STRINGCHAIN .)
+    DIFFERENT       reduce using rule 53 (factor -> STRINGCHAIN .)
+    EQGREATER       reduce using rule 53 (factor -> STRINGCHAIN .)
+    EQLESS          reduce using rule 53 (factor -> STRINGCHAIN .)
+    RPAREN          reduce using rule 53 (factor -> STRINGCHAIN .)
+    OR              reduce using rule 53 (factor -> STRINGCHAIN .)
+    AND             reduce using rule 53 (factor -> STRINGCHAIN .)
+    SEMICOLON       reduce using rule 53 (factor -> STRINGCHAIN .)
+
+
+state 34
+
+    (55) factor -> INTNEGATIVENUMBER .
+
+    PLUSPLUS        reduce using rule 55 (factor -> INTNEGATIVENUMBER .)
+    MINUSMINUS      reduce using rule 55 (factor -> INTNEGATIVENUMBER .)
+    TIMES           reduce using rule 55 (factor -> INTNEGATIVENUMBER .)
+    DIVIDE          reduce using rule 55 (factor -> INTNEGATIVENUMBER .)
+    PLUS            reduce using rule 55 (factor -> INTNEGATIVENUMBER .)
+    MINUS           reduce using rule 55 (factor -> INTNEGATIVENUMBER .)
+    GREATER         reduce using rule 55 (factor -> INTNEGATIVENUMBER .)
+    LESS            reduce using rule 55 (factor -> INTNEGATIVENUMBER .)
+    EQUALTO         reduce using rule 55 (factor -> INTNEGATIVENUMBER .)
+    DIFFERENT       reduce using rule 55 (factor -> INTNEGATIVENUMBER .)
+    EQGREATER       reduce using rule 55 (factor -> INTNEGATIVENUMBER .)
+    EQLESS          reduce using rule 55 (factor -> INTNEGATIVENUMBER .)
+    RPAREN          reduce using rule 55 (factor -> INTNEGATIVENUMBER .)
+    OR              reduce using rule 55 (factor -> INTNEGATIVENUMBER .)
+    AND             reduce using rule 55 (factor -> INTNEGATIVENUMBER .)
+    SEMICOLON       reduce using rule 55 (factor -> INTNEGATIVENUMBER .)
+
+
+state 35
+
+    (56) factor -> FLOATNEGATIVENUMBER .
+
+    PLUSPLUS        reduce using rule 56 (factor -> FLOATNEGATIVENUMBER .)
+    MINUSMINUS      reduce using rule 56 (factor -> FLOATNEGATIVENUMBER .)
+    TIMES           reduce using rule 56 (factor -> FLOATNEGATIVENUMBER .)
+    DIVIDE          reduce using rule 56 (factor -> FLOATNEGATIVENUMBER .)
+    PLUS            reduce using rule 56 (factor -> FLOATNEGATIVENUMBER .)
+    MINUS           reduce using rule 56 (factor -> FLOATNEGATIVENUMBER .)
+    GREATER         reduce using rule 56 (factor -> FLOATNEGATIVENUMBER .)
+    LESS            reduce using rule 56 (factor -> FLOATNEGATIVENUMBER .)
+    EQUALTO         reduce using rule 56 (factor -> FLOATNEGATIVENUMBER .)
+    DIFFERENT       reduce using rule 56 (factor -> FLOATNEGATIVENUMBER .)
+    EQGREATER       reduce using rule 56 (factor -> FLOATNEGATIVENUMBER .)
+    EQLESS          reduce using rule 56 (factor -> FLOATNEGATIVENUMBER .)
+    RPAREN          reduce using rule 56 (factor -> FLOATNEGATIVENUMBER .)
+    OR              reduce using rule 56 (factor -> FLOATNEGATIVENUMBER .)
+    AND             reduce using rule 56 (factor -> FLOATNEGATIVENUMBER .)
+    SEMICOLON       reduce using rule 56 (factor -> FLOATNEGATIVENUMBER .)
+
+
+state 36
+
+    (57) factor -> DOUBLENEGATIVENUMBER .
+
+    PLUSPLUS        reduce using rule 57 (factor -> DOUBLENEGATIVENUMBER .)
+    MINUSMINUS      reduce using rule 57 (factor -> DOUBLENEGATIVENUMBER .)
+    TIMES           reduce using rule 57 (factor -> DOUBLENEGATIVENUMBER .)
+    DIVIDE          reduce using rule 57 (factor -> DOUBLENEGATIVENUMBER .)
+    PLUS            reduce using rule 57 (factor -> DOUBLENEGATIVENUMBER .)
+    MINUS           reduce using rule 57 (factor -> DOUBLENEGATIVENUMBER .)
+    GREATER         reduce using rule 57 (factor -> DOUBLENEGATIVENUMBER .)
+    LESS            reduce using rule 57 (factor -> DOUBLENEGATIVENUMBER .)
+    EQUALTO         reduce using rule 57 (factor -> DOUBLENEGATIVENUMBER .)
+    DIFFERENT       reduce using rule 57 (factor -> DOUBLENEGATIVENUMBER .)
+    EQGREATER       reduce using rule 57 (factor -> DOUBLENEGATIVENUMBER .)
+    EQLESS          reduce using rule 57 (factor -> DOUBLENEGATIVENUMBER .)
+    RPAREN          reduce using rule 57 (factor -> DOUBLENEGATIVENUMBER .)
+    OR              reduce using rule 57 (factor -> DOUBLENEGATIVENUMBER .)
+    AND             reduce using rule 57 (factor -> DOUBLENEGATIVENUMBER .)
+    SEMICOLON       reduce using rule 57 (factor -> DOUBLENEGATIVENUMBER .)
+
+
+state 37
+
+    (1) start -> PROGRAM MAIN LKEY statement RKEY .
+
+    $end            reduce using rule 1 (start -> PROGRAM MAIN LKEY statement RKEY .)
+
+
+state 38
+
+    (2) statement -> statement instruction .
+
+    RKEY            reduce using rule 2 (statement -> statement instruction .)
+    IDENT           reduce using rule 2 (statement -> statement instruction .)
+    WRITE           reduce using rule 2 (statement -> statement instruction .)
+    IF              reduce using rule 2 (statement -> statement instruction .)
+    WHILE           reduce using rule 2 (statement -> statement instruction .)
+    FOR             reduce using rule 2 (statement -> statement instruction .)
+    INT             reduce using rule 2 (statement -> statement instruction .)
+    FLOAT           reduce using rule 2 (statement -> statement instruction .)
+    BOOL            reduce using rule 2 (statement -> statement instruction .)
+    DOUBLE          reduce using rule 2 (statement -> statement instruction .)
+    STRING          reduce using rule 2 (statement -> statement instruction .)
+    CHAR            reduce using rule 2 (statement -> statement instruction .)
+    INTNUMBER       reduce using rule 2 (statement -> statement instruction .)
+    FLOATNUMBER     reduce using rule 2 (statement -> statement instruction .)
+    DOUBLENUMBER    reduce using rule 2 (statement -> statement instruction .)
+    BOOLVALUE       reduce using rule 2 (statement -> statement instruction .)
+    STRINGCHAIN     reduce using rule 2 (statement -> statement instruction .)
+    INTNEGATIVENUMBER reduce using rule 2 (statement -> statement instruction .)
+    FLOATNEGATIVENUMBER reduce using rule 2 (statement -> statement instruction .)
+    DOUBLENEGATIVENUMBER reduce using rule 2 (statement -> statement instruction .)
+    LPAREN          reduce using rule 2 (statement -> statement instruction .)
+
+
+state 39
+
+    (12) declaration -> type variable_list . SEMICOLON
+    (20) variable_list -> variable_list . COMMA IDENT
+
+    SEMICOLON       shift and go to state 55
+    COMMA           shift and go to state 56
+
+
+state 40
+
+    (19) variable_list -> IDENT .
+
+    SEMICOLON       reduce using rule 19 (variable_list -> IDENT .)
+    COMMA           reduce using rule 19 (variable_list -> IDENT .)
+
+
+state 41
+
+    (21) assignation -> IDENT ASSIGN . expression SEMICOLON
+    (32) expression -> . expression OR relational
+    (33) expression -> . expression AND relational
+    (34) expression -> . relational
+    (35) relational -> . relational GREATER additive
+    (36) relational -> . relational LESS additive
+    (37) relational -> . relational EQUALTO additive
+    (38) relational -> . relational DIFFERENT additive
+    (39) relational -> . relational EQGREATER additive
+    (40) relational -> . relational EQLESS additive
+    (41) relational -> . additive
+    (42) additive -> . additive PLUS mult
+    (43) additive -> . additive MINUS mult
+    (44) additive -> . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    expression                     shift and go to state 57
+    relational                     shift and go to state 44
+    additive                       shift and go to state 45
+    mult                           shift and go to state 46
+    factor                         shift and go to state 47
+
+state 42
+
+    (23) write_func -> WRITE LPAREN . expression RPAREN SEMICOLON
+    (32) expression -> . expression OR relational
+    (33) expression -> . expression AND relational
+    (34) expression -> . relational
+    (35) relational -> . relational GREATER additive
+    (36) relational -> . relational LESS additive
+    (37) relational -> . relational EQUALTO additive
+    (38) relational -> . relational DIFFERENT additive
+    (39) relational -> . relational EQGREATER additive
+    (40) relational -> . relational EQLESS additive
+    (41) relational -> . additive
+    (42) additive -> . additive PLUS mult
+    (43) additive -> . additive MINUS mult
+    (44) additive -> . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    expression                     shift and go to state 58
+    relational                     shift and go to state 44
+    additive                       shift and go to state 45
+    mult                           shift and go to state 46
+    factor                         shift and go to state 47
+
+state 43
+
+    (58) factor -> LPAREN expression . RPAREN
+    (32) expression -> expression . OR relational
+    (33) expression -> expression . AND relational
+
+    RPAREN          shift and go to state 59
+    OR              shift and go to state 60
+    AND             shift and go to state 61
+
+
+state 44
+
+    (34) expression -> relational .
+    (35) relational -> relational . GREATER additive
+    (36) relational -> relational . LESS additive
+    (37) relational -> relational . EQUALTO additive
+    (38) relational -> relational . DIFFERENT additive
+    (39) relational -> relational . EQGREATER additive
+    (40) relational -> relational . EQLESS additive
+
+    RPAREN          reduce using rule 34 (expression -> relational .)
+    OR              reduce using rule 34 (expression -> relational .)
+    AND             reduce using rule 34 (expression -> relational .)
+    SEMICOLON       reduce using rule 34 (expression -> relational .)
+    GREATER         shift and go to state 62
+    LESS            shift and go to state 63
+    EQUALTO         shift and go to state 64
+    DIFFERENT       shift and go to state 65
+    EQGREATER       shift and go to state 66
+    EQLESS          shift and go to state 67
+
+
+state 45
+
+    (41) relational -> additive .
+    (42) additive -> additive . PLUS mult
+    (43) additive -> additive . MINUS mult
+
+    GREATER         reduce using rule 41 (relational -> additive .)
+    LESS            reduce using rule 41 (relational -> additive .)
+    EQUALTO         reduce using rule 41 (relational -> additive .)
+    DIFFERENT       reduce using rule 41 (relational -> additive .)
+    EQGREATER       reduce using rule 41 (relational -> additive .)
+    EQLESS          reduce using rule 41 (relational -> additive .)
+    RPAREN          reduce using rule 41 (relational -> additive .)
+    OR              reduce using rule 41 (relational -> additive .)
+    AND             reduce using rule 41 (relational -> additive .)
+    SEMICOLON       reduce using rule 41 (relational -> additive .)
+    PLUS            shift and go to state 68
+    MINUS           shift and go to state 69
+
+
+state 46
+
+    (44) additive -> mult .
+    (45) mult -> mult . TIMES factor
+    (46) mult -> mult . DIVIDE factor
+
+    PLUS            reduce using rule 44 (additive -> mult .)
+    MINUS           reduce using rule 44 (additive -> mult .)
+    GREATER         reduce using rule 44 (additive -> mult .)
+    LESS            reduce using rule 44 (additive -> mult .)
+    EQUALTO         reduce using rule 44 (additive -> mult .)
+    DIFFERENT       reduce using rule 44 (additive -> mult .)
+    EQGREATER       reduce using rule 44 (additive -> mult .)
+    EQLESS          reduce using rule 44 (additive -> mult .)
+    RPAREN          reduce using rule 44 (additive -> mult .)
+    OR              reduce using rule 44 (additive -> mult .)
+    AND             reduce using rule 44 (additive -> mult .)
+    SEMICOLON       reduce using rule 44 (additive -> mult .)
+    TIMES           shift and go to state 70
+    DIVIDE          shift and go to state 71
+
+
+state 47
+
+    (47) mult -> factor .
+
+    TIMES           reduce using rule 47 (mult -> factor .)
+    DIVIDE          reduce using rule 47 (mult -> factor .)
+    PLUS            reduce using rule 47 (mult -> factor .)
+    MINUS           reduce using rule 47 (mult -> factor .)
+    GREATER         reduce using rule 47 (mult -> factor .)
+    LESS            reduce using rule 47 (mult -> factor .)
+    EQUALTO         reduce using rule 47 (mult -> factor .)
+    DIFFERENT       reduce using rule 47 (mult -> factor .)
+    EQGREATER       reduce using rule 47 (mult -> factor .)
+    EQLESS          reduce using rule 47 (mult -> factor .)
+    RPAREN          reduce using rule 47 (mult -> factor .)
+    OR              reduce using rule 47 (mult -> factor .)
+    AND             reduce using rule 47 (mult -> factor .)
+    SEMICOLON       reduce using rule 47 (mult -> factor .)
+
+
+state 48
+
+    (48) factor -> IDENT .
+
+    TIMES           reduce using rule 48 (factor -> IDENT .)
+    DIVIDE          reduce using rule 48 (factor -> IDENT .)
+    PLUS            reduce using rule 48 (factor -> IDENT .)
+    MINUS           reduce using rule 48 (factor -> IDENT .)
+    GREATER         reduce using rule 48 (factor -> IDENT .)
+    LESS            reduce using rule 48 (factor -> IDENT .)
+    EQUALTO         reduce using rule 48 (factor -> IDENT .)
+    DIFFERENT       reduce using rule 48 (factor -> IDENT .)
+    EQGREATER       reduce using rule 48 (factor -> IDENT .)
+    EQLESS          reduce using rule 48 (factor -> IDENT .)
+    RPAREN          reduce using rule 48 (factor -> IDENT .)
+    OR              reduce using rule 48 (factor -> IDENT .)
+    AND             reduce using rule 48 (factor -> IDENT .)
+    SEMICOLON       reduce using rule 48 (factor -> IDENT .)
+    PLUSPLUS        reduce using rule 48 (factor -> IDENT .)
+    MINUSMINUS      reduce using rule 48 (factor -> IDENT .)
+
+
+state 49
+
+    (54) factor -> CHAR .
+
+    TIMES           reduce using rule 54 (factor -> CHAR .)
+    DIVIDE          reduce using rule 54 (factor -> CHAR .)
+    PLUS            reduce using rule 54 (factor -> CHAR .)
+    MINUS           reduce using rule 54 (factor -> CHAR .)
+    GREATER         reduce using rule 54 (factor -> CHAR .)
+    LESS            reduce using rule 54 (factor -> CHAR .)
+    EQUALTO         reduce using rule 54 (factor -> CHAR .)
+    DIFFERENT       reduce using rule 54 (factor -> CHAR .)
+    EQGREATER       reduce using rule 54 (factor -> CHAR .)
+    EQLESS          reduce using rule 54 (factor -> CHAR .)
+    RPAREN          reduce using rule 54 (factor -> CHAR .)
+    OR              reduce using rule 54 (factor -> CHAR .)
+    AND             reduce using rule 54 (factor -> CHAR .)
+    SEMICOLON       reduce using rule 54 (factor -> CHAR .)
+    PLUSPLUS        reduce using rule 54 (factor -> CHAR .)
+    MINUSMINUS      reduce using rule 54 (factor -> CHAR .)
+
+
+state 50
+
+    (24) if_else_func -> IF LPAREN . expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY
+    (25) if_func -> IF LPAREN . expression RPAREN LKEY statement RKEY
+    (32) expression -> . expression OR relational
+    (33) expression -> . expression AND relational
+    (34) expression -> . relational
+    (35) relational -> . relational GREATER additive
+    (36) relational -> . relational LESS additive
+    (37) relational -> . relational EQUALTO additive
+    (38) relational -> . relational DIFFERENT additive
+    (39) relational -> . relational EQGREATER additive
+    (40) relational -> . relational EQLESS additive
+    (41) relational -> . additive
+    (42) additive -> . additive PLUS mult
+    (43) additive -> . additive MINUS mult
+    (44) additive -> . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    expression                     shift and go to state 72
+    relational                     shift and go to state 44
+    additive                       shift and go to state 45
+    mult                           shift and go to state 46
+    factor                         shift and go to state 47
+
+state 51
+
+    (26) while_func -> WHILE LPAREN . expression RPAREN LKEY statement RKEY
+    (32) expression -> . expression OR relational
+    (33) expression -> . expression AND relational
+    (34) expression -> . relational
+    (35) relational -> . relational GREATER additive
+    (36) relational -> . relational LESS additive
+    (37) relational -> . relational EQUALTO additive
+    (38) relational -> . relational DIFFERENT additive
+    (39) relational -> . relational EQGREATER additive
+    (40) relational -> . relational EQLESS additive
+    (41) relational -> . additive
+    (42) additive -> . additive PLUS mult
+    (43) additive -> . additive MINUS mult
+    (44) additive -> . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    expression                     shift and go to state 73
+    relational                     shift and go to state 44
+    additive                       shift and go to state 45
+    mult                           shift and go to state 46
+    factor                         shift and go to state 47
+
+state 52
+
+    (27) for_func -> FOR LPAREN . assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY
+    (22) assignation_for -> . IDENT ASSIGN expression
+
+    IDENT           shift and go to state 75
+
+    assignation_for                shift and go to state 74
+
+state 53
+
+    (28) incr_decr -> factor PLUSPLUS . SEMICOLON
+
+    SEMICOLON       shift and go to state 76
+
+
+state 54
+
+    (29) incr_decr -> factor MINUSMINUS . SEMICOLON
+
+    SEMICOLON       shift and go to state 77
+
+
+state 55
+
+    (12) declaration -> type variable_list SEMICOLON .
+
+    RKEY            reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    IDENT           reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    WRITE           reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    IF              reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    WHILE           reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    FOR             reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    INT             reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    FLOAT           reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    BOOL            reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    DOUBLE          reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    STRING          reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    CHAR            reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    INTNUMBER       reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    FLOATNUMBER     reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    DOUBLENUMBER    reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    BOOLVALUE       reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    STRINGCHAIN     reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    INTNEGATIVENUMBER reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    FLOATNEGATIVENUMBER reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    DOUBLENEGATIVENUMBER reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+    LPAREN          reduce using rule 12 (declaration -> type variable_list SEMICOLON .)
+
+
+state 56
+
+    (20) variable_list -> variable_list COMMA . IDENT
+
+    IDENT           shift and go to state 78
+
+
+state 57
+
+    (21) assignation -> IDENT ASSIGN expression . SEMICOLON
+    (32) expression -> expression . OR relational
+    (33) expression -> expression . AND relational
+
+    SEMICOLON       shift and go to state 79
+    OR              shift and go to state 60
+    AND             shift and go to state 61
+
+
+state 58
+
+    (23) write_func -> WRITE LPAREN expression . RPAREN SEMICOLON
+    (32) expression -> expression . OR relational
+    (33) expression -> expression . AND relational
+
+    RPAREN          shift and go to state 80
+    OR              shift and go to state 60
+    AND             shift and go to state 61
+
+
+state 59
+
+    (58) factor -> LPAREN expression RPAREN .
+
+    PLUSPLUS        reduce using rule 58 (factor -> LPAREN expression RPAREN .)
+    MINUSMINUS      reduce using rule 58 (factor -> LPAREN expression RPAREN .)
+    TIMES           reduce using rule 58 (factor -> LPAREN expression RPAREN .)
+    DIVIDE          reduce using rule 58 (factor -> LPAREN expression RPAREN .)
+    PLUS            reduce using rule 58 (factor -> LPAREN expression RPAREN .)
+    MINUS           reduce using rule 58 (factor -> LPAREN expression RPAREN .)
+    GREATER         reduce using rule 58 (factor -> LPAREN expression RPAREN .)
+    LESS            reduce using rule 58 (factor -> LPAREN expression RPAREN .)
+    EQUALTO         reduce using rule 58 (factor -> LPAREN expression RPAREN .)
+    DIFFERENT       reduce using rule 58 (factor -> LPAREN expression RPAREN .)
+    EQGREATER       reduce using rule 58 (factor -> LPAREN expression RPAREN .)
+    EQLESS          reduce using rule 58 (factor -> LPAREN expression RPAREN .)
+    RPAREN          reduce using rule 58 (factor -> LPAREN expression RPAREN .)
+    OR              reduce using rule 58 (factor -> LPAREN expression RPAREN .)
+    AND             reduce using rule 58 (factor -> LPAREN expression RPAREN .)
+    SEMICOLON       reduce using rule 58 (factor -> LPAREN expression RPAREN .)
+
+
+state 60
+
+    (32) expression -> expression OR . relational
+    (35) relational -> . relational GREATER additive
+    (36) relational -> . relational LESS additive
+    (37) relational -> . relational EQUALTO additive
+    (38) relational -> . relational DIFFERENT additive
+    (39) relational -> . relational EQGREATER additive
+    (40) relational -> . relational EQLESS additive
+    (41) relational -> . additive
+    (42) additive -> . additive PLUS mult
+    (43) additive -> . additive MINUS mult
+    (44) additive -> . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    relational                     shift and go to state 81
+    additive                       shift and go to state 45
+    mult                           shift and go to state 46
+    factor                         shift and go to state 47
+
+state 61
+
+    (33) expression -> expression AND . relational
+    (35) relational -> . relational GREATER additive
+    (36) relational -> . relational LESS additive
+    (37) relational -> . relational EQUALTO additive
+    (38) relational -> . relational DIFFERENT additive
+    (39) relational -> . relational EQGREATER additive
+    (40) relational -> . relational EQLESS additive
+    (41) relational -> . additive
+    (42) additive -> . additive PLUS mult
+    (43) additive -> . additive MINUS mult
+    (44) additive -> . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    relational                     shift and go to state 82
+    additive                       shift and go to state 45
+    mult                           shift and go to state 46
+    factor                         shift and go to state 47
+
+state 62
+
+    (35) relational -> relational GREATER . additive
+    (42) additive -> . additive PLUS mult
+    (43) additive -> . additive MINUS mult
+    (44) additive -> . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    additive                       shift and go to state 83
+    mult                           shift and go to state 46
+    factor                         shift and go to state 47
+
+state 63
+
+    (36) relational -> relational LESS . additive
+    (42) additive -> . additive PLUS mult
+    (43) additive -> . additive MINUS mult
+    (44) additive -> . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    additive                       shift and go to state 84
+    mult                           shift and go to state 46
+    factor                         shift and go to state 47
+
+state 64
+
+    (37) relational -> relational EQUALTO . additive
+    (42) additive -> . additive PLUS mult
+    (43) additive -> . additive MINUS mult
+    (44) additive -> . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    additive                       shift and go to state 85
+    mult                           shift and go to state 46
+    factor                         shift and go to state 47
+
+state 65
+
+    (38) relational -> relational DIFFERENT . additive
+    (42) additive -> . additive PLUS mult
+    (43) additive -> . additive MINUS mult
+    (44) additive -> . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    additive                       shift and go to state 86
+    mult                           shift and go to state 46
+    factor                         shift and go to state 47
+
+state 66
+
+    (39) relational -> relational EQGREATER . additive
+    (42) additive -> . additive PLUS mult
+    (43) additive -> . additive MINUS mult
+    (44) additive -> . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    additive                       shift and go to state 87
+    mult                           shift and go to state 46
+    factor                         shift and go to state 47
+
+state 67
+
+    (40) relational -> relational EQLESS . additive
+    (42) additive -> . additive PLUS mult
+    (43) additive -> . additive MINUS mult
+    (44) additive -> . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    additive                       shift and go to state 88
+    mult                           shift and go to state 46
+    factor                         shift and go to state 47
+
+state 68
+
+    (42) additive -> additive PLUS . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    mult                           shift and go to state 89
+    factor                         shift and go to state 47
+
+state 69
+
+    (43) additive -> additive MINUS . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    mult                           shift and go to state 90
+    factor                         shift and go to state 47
+
+state 70
+
+    (45) mult -> mult TIMES . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    factor                         shift and go to state 91
+
+state 71
+
+    (46) mult -> mult DIVIDE . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    factor                         shift and go to state 92
+
+state 72
+
+    (24) if_else_func -> IF LPAREN expression . RPAREN LKEY statement RKEY ELSE LKEY statement RKEY
+    (25) if_func -> IF LPAREN expression . RPAREN LKEY statement RKEY
+    (32) expression -> expression . OR relational
+    (33) expression -> expression . AND relational
+
+    RPAREN          shift and go to state 93
+    OR              shift and go to state 60
+    AND             shift and go to state 61
+
+
+state 73
+
+    (26) while_func -> WHILE LPAREN expression . RPAREN LKEY statement RKEY
+    (32) expression -> expression . OR relational
+    (33) expression -> expression . AND relational
+
+    RPAREN          shift and go to state 94
+    OR              shift and go to state 60
+    AND             shift and go to state 61
+
+
+state 74
+
+    (27) for_func -> FOR LPAREN assignation_for . SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY
+
+    SEMICOLON       shift and go to state 95
+
+
+state 75
+
+    (22) assignation_for -> IDENT . ASSIGN expression
+
+    ASSIGN          shift and go to state 96
+
+
+state 76
+
+    (28) incr_decr -> factor PLUSPLUS SEMICOLON .
+
+    RKEY            reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    IDENT           reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    WRITE           reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    IF              reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    WHILE           reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    FOR             reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    INT             reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    FLOAT           reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    BOOL            reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    DOUBLE          reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    STRING          reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    CHAR            reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    INTNUMBER       reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    FLOATNUMBER     reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    DOUBLENUMBER    reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    BOOLVALUE       reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    STRINGCHAIN     reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    INTNEGATIVENUMBER reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    FLOATNEGATIVENUMBER reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    DOUBLENEGATIVENUMBER reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+    LPAREN          reduce using rule 28 (incr_decr -> factor PLUSPLUS SEMICOLON .)
+
+
+state 77
+
+    (29) incr_decr -> factor MINUSMINUS SEMICOLON .
+
+    RKEY            reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    IDENT           reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    WRITE           reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    IF              reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    WHILE           reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    FOR             reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    INT             reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    FLOAT           reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    BOOL            reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    DOUBLE          reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    STRING          reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    CHAR            reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    INTNUMBER       reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    FLOATNUMBER     reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    DOUBLENUMBER    reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    BOOLVALUE       reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    STRINGCHAIN     reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    INTNEGATIVENUMBER reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    FLOATNEGATIVENUMBER reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    DOUBLENEGATIVENUMBER reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+    LPAREN          reduce using rule 29 (incr_decr -> factor MINUSMINUS SEMICOLON .)
+
+
+state 78
+
+    (20) variable_list -> variable_list COMMA IDENT .
+
+    SEMICOLON       reduce using rule 20 (variable_list -> variable_list COMMA IDENT .)
+    COMMA           reduce using rule 20 (variable_list -> variable_list COMMA IDENT .)
+
+
+state 79
+
+    (21) assignation -> IDENT ASSIGN expression SEMICOLON .
+
+    RKEY            reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    IDENT           reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    WRITE           reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    IF              reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    WHILE           reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    FOR             reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    INT             reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    FLOAT           reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    BOOL            reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    DOUBLE          reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    STRING          reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    CHAR            reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    INTNUMBER       reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    FLOATNUMBER     reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    DOUBLENUMBER    reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    BOOLVALUE       reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    STRINGCHAIN     reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    INTNEGATIVENUMBER reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    FLOATNEGATIVENUMBER reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    DOUBLENEGATIVENUMBER reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+    LPAREN          reduce using rule 21 (assignation -> IDENT ASSIGN expression SEMICOLON .)
+
+
+state 80
+
+    (23) write_func -> WRITE LPAREN expression RPAREN . SEMICOLON
+
+    SEMICOLON       shift and go to state 97
+
+
+state 81
+
+    (32) expression -> expression OR relational .
+    (35) relational -> relational . GREATER additive
+    (36) relational -> relational . LESS additive
+    (37) relational -> relational . EQUALTO additive
+    (38) relational -> relational . DIFFERENT additive
+    (39) relational -> relational . EQGREATER additive
+    (40) relational -> relational . EQLESS additive
+
+    RPAREN          reduce using rule 32 (expression -> expression OR relational .)
+    OR              reduce using rule 32 (expression -> expression OR relational .)
+    AND             reduce using rule 32 (expression -> expression OR relational .)
+    SEMICOLON       reduce using rule 32 (expression -> expression OR relational .)
+    GREATER         shift and go to state 62
+    LESS            shift and go to state 63
+    EQUALTO         shift and go to state 64
+    DIFFERENT       shift and go to state 65
+    EQGREATER       shift and go to state 66
+    EQLESS          shift and go to state 67
+
+
+state 82
+
+    (33) expression -> expression AND relational .
+    (35) relational -> relational . GREATER additive
+    (36) relational -> relational . LESS additive
+    (37) relational -> relational . EQUALTO additive
+    (38) relational -> relational . DIFFERENT additive
+    (39) relational -> relational . EQGREATER additive
+    (40) relational -> relational . EQLESS additive
+
+    RPAREN          reduce using rule 33 (expression -> expression AND relational .)
+    OR              reduce using rule 33 (expression -> expression AND relational .)
+    AND             reduce using rule 33 (expression -> expression AND relational .)
+    SEMICOLON       reduce using rule 33 (expression -> expression AND relational .)
+    GREATER         shift and go to state 62
+    LESS            shift and go to state 63
+    EQUALTO         shift and go to state 64
+    DIFFERENT       shift and go to state 65
+    EQGREATER       shift and go to state 66
+    EQLESS          shift and go to state 67
+
+
+state 83
+
+    (35) relational -> relational GREATER additive .
+    (42) additive -> additive . PLUS mult
+    (43) additive -> additive . MINUS mult
+
+    GREATER         reduce using rule 35 (relational -> relational GREATER additive .)
+    LESS            reduce using rule 35 (relational -> relational GREATER additive .)
+    EQUALTO         reduce using rule 35 (relational -> relational GREATER additive .)
+    DIFFERENT       reduce using rule 35 (relational -> relational GREATER additive .)
+    EQGREATER       reduce using rule 35 (relational -> relational GREATER additive .)
+    EQLESS          reduce using rule 35 (relational -> relational GREATER additive .)
+    RPAREN          reduce using rule 35 (relational -> relational GREATER additive .)
+    OR              reduce using rule 35 (relational -> relational GREATER additive .)
+    AND             reduce using rule 35 (relational -> relational GREATER additive .)
+    SEMICOLON       reduce using rule 35 (relational -> relational GREATER additive .)
+    PLUS            shift and go to state 68
+    MINUS           shift and go to state 69
+
+
+state 84
+
+    (36) relational -> relational LESS additive .
+    (42) additive -> additive . PLUS mult
+    (43) additive -> additive . MINUS mult
+
+    GREATER         reduce using rule 36 (relational -> relational LESS additive .)
+    LESS            reduce using rule 36 (relational -> relational LESS additive .)
+    EQUALTO         reduce using rule 36 (relational -> relational LESS additive .)
+    DIFFERENT       reduce using rule 36 (relational -> relational LESS additive .)
+    EQGREATER       reduce using rule 36 (relational -> relational LESS additive .)
+    EQLESS          reduce using rule 36 (relational -> relational LESS additive .)
+    RPAREN          reduce using rule 36 (relational -> relational LESS additive .)
+    OR              reduce using rule 36 (relational -> relational LESS additive .)
+    AND             reduce using rule 36 (relational -> relational LESS additive .)
+    SEMICOLON       reduce using rule 36 (relational -> relational LESS additive .)
+    PLUS            shift and go to state 68
+    MINUS           shift and go to state 69
+
+
+state 85
+
+    (37) relational -> relational EQUALTO additive .
+    (42) additive -> additive . PLUS mult
+    (43) additive -> additive . MINUS mult
+
+    GREATER         reduce using rule 37 (relational -> relational EQUALTO additive .)
+    LESS            reduce using rule 37 (relational -> relational EQUALTO additive .)
+    EQUALTO         reduce using rule 37 (relational -> relational EQUALTO additive .)
+    DIFFERENT       reduce using rule 37 (relational -> relational EQUALTO additive .)
+    EQGREATER       reduce using rule 37 (relational -> relational EQUALTO additive .)
+    EQLESS          reduce using rule 37 (relational -> relational EQUALTO additive .)
+    RPAREN          reduce using rule 37 (relational -> relational EQUALTO additive .)
+    OR              reduce using rule 37 (relational -> relational EQUALTO additive .)
+    AND             reduce using rule 37 (relational -> relational EQUALTO additive .)
+    SEMICOLON       reduce using rule 37 (relational -> relational EQUALTO additive .)
+    PLUS            shift and go to state 68
+    MINUS           shift and go to state 69
+
+
+state 86
+
+    (38) relational -> relational DIFFERENT additive .
+    (42) additive -> additive . PLUS mult
+    (43) additive -> additive . MINUS mult
+
+    GREATER         reduce using rule 38 (relational -> relational DIFFERENT additive .)
+    LESS            reduce using rule 38 (relational -> relational DIFFERENT additive .)
+    EQUALTO         reduce using rule 38 (relational -> relational DIFFERENT additive .)
+    DIFFERENT       reduce using rule 38 (relational -> relational DIFFERENT additive .)
+    EQGREATER       reduce using rule 38 (relational -> relational DIFFERENT additive .)
+    EQLESS          reduce using rule 38 (relational -> relational DIFFERENT additive .)
+    RPAREN          reduce using rule 38 (relational -> relational DIFFERENT additive .)
+    OR              reduce using rule 38 (relational -> relational DIFFERENT additive .)
+    AND             reduce using rule 38 (relational -> relational DIFFERENT additive .)
+    SEMICOLON       reduce using rule 38 (relational -> relational DIFFERENT additive .)
+    PLUS            shift and go to state 68
+    MINUS           shift and go to state 69
+
+
+state 87
+
+    (39) relational -> relational EQGREATER additive .
+    (42) additive -> additive . PLUS mult
+    (43) additive -> additive . MINUS mult
+
+    GREATER         reduce using rule 39 (relational -> relational EQGREATER additive .)
+    LESS            reduce using rule 39 (relational -> relational EQGREATER additive .)
+    EQUALTO         reduce using rule 39 (relational -> relational EQGREATER additive .)
+    DIFFERENT       reduce using rule 39 (relational -> relational EQGREATER additive .)
+    EQGREATER       reduce using rule 39 (relational -> relational EQGREATER additive .)
+    EQLESS          reduce using rule 39 (relational -> relational EQGREATER additive .)
+    RPAREN          reduce using rule 39 (relational -> relational EQGREATER additive .)
+    OR              reduce using rule 39 (relational -> relational EQGREATER additive .)
+    AND             reduce using rule 39 (relational -> relational EQGREATER additive .)
+    SEMICOLON       reduce using rule 39 (relational -> relational EQGREATER additive .)
+    PLUS            shift and go to state 68
+    MINUS           shift and go to state 69
+
+
+state 88
+
+    (40) relational -> relational EQLESS additive .
+    (42) additive -> additive . PLUS mult
+    (43) additive -> additive . MINUS mult
+
+    GREATER         reduce using rule 40 (relational -> relational EQLESS additive .)
+    LESS            reduce using rule 40 (relational -> relational EQLESS additive .)
+    EQUALTO         reduce using rule 40 (relational -> relational EQLESS additive .)
+    DIFFERENT       reduce using rule 40 (relational -> relational EQLESS additive .)
+    EQGREATER       reduce using rule 40 (relational -> relational EQLESS additive .)
+    EQLESS          reduce using rule 40 (relational -> relational EQLESS additive .)
+    RPAREN          reduce using rule 40 (relational -> relational EQLESS additive .)
+    OR              reduce using rule 40 (relational -> relational EQLESS additive .)
+    AND             reduce using rule 40 (relational -> relational EQLESS additive .)
+    SEMICOLON       reduce using rule 40 (relational -> relational EQLESS additive .)
+    PLUS            shift and go to state 68
+    MINUS           shift and go to state 69
+
+
+state 89
+
+    (42) additive -> additive PLUS mult .
+    (45) mult -> mult . TIMES factor
+    (46) mult -> mult . DIVIDE factor
+
+    PLUS            reduce using rule 42 (additive -> additive PLUS mult .)
+    MINUS           reduce using rule 42 (additive -> additive PLUS mult .)
+    GREATER         reduce using rule 42 (additive -> additive PLUS mult .)
+    LESS            reduce using rule 42 (additive -> additive PLUS mult .)
+    EQUALTO         reduce using rule 42 (additive -> additive PLUS mult .)
+    DIFFERENT       reduce using rule 42 (additive -> additive PLUS mult .)
+    EQGREATER       reduce using rule 42 (additive -> additive PLUS mult .)
+    EQLESS          reduce using rule 42 (additive -> additive PLUS mult .)
+    RPAREN          reduce using rule 42 (additive -> additive PLUS mult .)
+    OR              reduce using rule 42 (additive -> additive PLUS mult .)
+    AND             reduce using rule 42 (additive -> additive PLUS mult .)
+    SEMICOLON       reduce using rule 42 (additive -> additive PLUS mult .)
+    TIMES           shift and go to state 70
+    DIVIDE          shift and go to state 71
+
+
+state 90
+
+    (43) additive -> additive MINUS mult .
+    (45) mult -> mult . TIMES factor
+    (46) mult -> mult . DIVIDE factor
+
+    PLUS            reduce using rule 43 (additive -> additive MINUS mult .)
+    MINUS           reduce using rule 43 (additive -> additive MINUS mult .)
+    GREATER         reduce using rule 43 (additive -> additive MINUS mult .)
+    LESS            reduce using rule 43 (additive -> additive MINUS mult .)
+    EQUALTO         reduce using rule 43 (additive -> additive MINUS mult .)
+    DIFFERENT       reduce using rule 43 (additive -> additive MINUS mult .)
+    EQGREATER       reduce using rule 43 (additive -> additive MINUS mult .)
+    EQLESS          reduce using rule 43 (additive -> additive MINUS mult .)
+    RPAREN          reduce using rule 43 (additive -> additive MINUS mult .)
+    OR              reduce using rule 43 (additive -> additive MINUS mult .)
+    AND             reduce using rule 43 (additive -> additive MINUS mult .)
+    SEMICOLON       reduce using rule 43 (additive -> additive MINUS mult .)
+    TIMES           shift and go to state 70
+    DIVIDE          shift and go to state 71
+
+
+state 91
+
+    (45) mult -> mult TIMES factor .
+
+    TIMES           reduce using rule 45 (mult -> mult TIMES factor .)
+    DIVIDE          reduce using rule 45 (mult -> mult TIMES factor .)
+    PLUS            reduce using rule 45 (mult -> mult TIMES factor .)
+    MINUS           reduce using rule 45 (mult -> mult TIMES factor .)
+    GREATER         reduce using rule 45 (mult -> mult TIMES factor .)
+    LESS            reduce using rule 45 (mult -> mult TIMES factor .)
+    EQUALTO         reduce using rule 45 (mult -> mult TIMES factor .)
+    DIFFERENT       reduce using rule 45 (mult -> mult TIMES factor .)
+    EQGREATER       reduce using rule 45 (mult -> mult TIMES factor .)
+    EQLESS          reduce using rule 45 (mult -> mult TIMES factor .)
+    RPAREN          reduce using rule 45 (mult -> mult TIMES factor .)
+    OR              reduce using rule 45 (mult -> mult TIMES factor .)
+    AND             reduce using rule 45 (mult -> mult TIMES factor .)
+    SEMICOLON       reduce using rule 45 (mult -> mult TIMES factor .)
+
+
+state 92
+
+    (46) mult -> mult DIVIDE factor .
+
+    TIMES           reduce using rule 46 (mult -> mult DIVIDE factor .)
+    DIVIDE          reduce using rule 46 (mult -> mult DIVIDE factor .)
+    PLUS            reduce using rule 46 (mult -> mult DIVIDE factor .)
+    MINUS           reduce using rule 46 (mult -> mult DIVIDE factor .)
+    GREATER         reduce using rule 46 (mult -> mult DIVIDE factor .)
+    LESS            reduce using rule 46 (mult -> mult DIVIDE factor .)
+    EQUALTO         reduce using rule 46 (mult -> mult DIVIDE factor .)
+    DIFFERENT       reduce using rule 46 (mult -> mult DIVIDE factor .)
+    EQGREATER       reduce using rule 46 (mult -> mult DIVIDE factor .)
+    EQLESS          reduce using rule 46 (mult -> mult DIVIDE factor .)
+    RPAREN          reduce using rule 46 (mult -> mult DIVIDE factor .)
+    OR              reduce using rule 46 (mult -> mult DIVIDE factor .)
+    AND             reduce using rule 46 (mult -> mult DIVIDE factor .)
+    SEMICOLON       reduce using rule 46 (mult -> mult DIVIDE factor .)
+
+
+state 93
+
+    (24) if_else_func -> IF LPAREN expression RPAREN . LKEY statement RKEY ELSE LKEY statement RKEY
+    (25) if_func -> IF LPAREN expression RPAREN . LKEY statement RKEY
+
+    LKEY            shift and go to state 98
+
+
+state 94
+
+    (26) while_func -> WHILE LPAREN expression RPAREN . LKEY statement RKEY
+
+    LKEY            shift and go to state 99
+
+
+state 95
+
+    (27) for_func -> FOR LPAREN assignation_for SEMICOLON . expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY
+    (32) expression -> . expression OR relational
+    (33) expression -> . expression AND relational
+    (34) expression -> . relational
+    (35) relational -> . relational GREATER additive
+    (36) relational -> . relational LESS additive
+    (37) relational -> . relational EQUALTO additive
+    (38) relational -> . relational DIFFERENT additive
+    (39) relational -> . relational EQGREATER additive
+    (40) relational -> . relational EQLESS additive
+    (41) relational -> . additive
+    (42) additive -> . additive PLUS mult
+    (43) additive -> . additive MINUS mult
+    (44) additive -> . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    expression                     shift and go to state 100
+    relational                     shift and go to state 44
+    additive                       shift and go to state 45
+    mult                           shift and go to state 46
+    factor                         shift and go to state 47
+
+state 96
+
+    (22) assignation_for -> IDENT ASSIGN . expression
+    (32) expression -> . expression OR relational
+    (33) expression -> . expression AND relational
+    (34) expression -> . relational
+    (35) relational -> . relational GREATER additive
+    (36) relational -> . relational LESS additive
+    (37) relational -> . relational EQUALTO additive
+    (38) relational -> . relational DIFFERENT additive
+    (39) relational -> . relational EQGREATER additive
+    (40) relational -> . relational EQLESS additive
+    (41) relational -> . additive
+    (42) additive -> . additive PLUS mult
+    (43) additive -> . additive MINUS mult
+    (44) additive -> . mult
+    (45) mult -> . mult TIMES factor
+    (46) mult -> . mult DIVIDE factor
+    (47) mult -> . factor
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    expression                     shift and go to state 101
+    relational                     shift and go to state 44
+    additive                       shift and go to state 45
+    mult                           shift and go to state 46
+    factor                         shift and go to state 47
+
+state 97
+
+    (23) write_func -> WRITE LPAREN expression RPAREN SEMICOLON .
+
+    RKEY            reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    IDENT           reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    WRITE           reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    IF              reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    WHILE           reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    FOR             reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    INT             reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    FLOAT           reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    BOOL            reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    DOUBLE          reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    STRING          reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    CHAR            reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    INTNUMBER       reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    FLOATNUMBER     reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    DOUBLENUMBER    reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    BOOLVALUE       reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    STRINGCHAIN     reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    INTNEGATIVENUMBER reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    FLOATNEGATIVENUMBER reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    DOUBLENEGATIVENUMBER reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+    LPAREN          reduce using rule 23 (write_func -> WRITE LPAREN expression RPAREN SEMICOLON .)
+
+
+state 98
+
+    (24) if_else_func -> IF LPAREN expression RPAREN LKEY . statement RKEY ELSE LKEY statement RKEY
+    (25) if_func -> IF LPAREN expression RPAREN LKEY . statement RKEY
+    (2) statement -> . statement instruction
+    (3) statement -> . instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignation
+    (6) instruction -> . write_func
+    (7) instruction -> . if_else_func
+    (8) instruction -> . if_func
+    (9) instruction -> . while_func
+    (10) instruction -> . for_func
+    (11) instruction -> . incr_decr
+    (12) declaration -> . type variable_list SEMICOLON
+    (21) assignation -> . IDENT ASSIGN expression SEMICOLON
+    (23) write_func -> . WRITE LPAREN expression RPAREN SEMICOLON
+    (24) if_else_func -> . IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY
+    (25) if_func -> . IF LPAREN expression RPAREN LKEY statement RKEY
+    (26) while_func -> . WHILE LPAREN expression RPAREN LKEY statement RKEY
+    (27) for_func -> . FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY
+    (28) incr_decr -> . factor PLUSPLUS SEMICOLON
+    (29) incr_decr -> . factor MINUSMINUS SEMICOLON
+    (13) type -> . INT
+    (14) type -> . FLOAT
+    (15) type -> . BOOL
+    (16) type -> . DOUBLE
+    (17) type -> . STRING
+    (18) type -> . CHAR
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 16
+    WRITE           shift and go to state 17
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    INT             shift and go to state 23
+    FLOAT           shift and go to state 24
+    BOOL            shift and go to state 25
+    DOUBLE          shift and go to state 26
+    STRING          shift and go to state 27
+    CHAR            shift and go to state 28
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    statement                      shift and go to state 102
+    instruction                    shift and go to state 6
+    declaration                    shift and go to state 7
+    assignation                    shift and go to state 8
+    write_func                     shift and go to state 9
+    if_else_func                   shift and go to state 10
+    if_func                        shift and go to state 11
+    while_func                     shift and go to state 12
+    for_func                       shift and go to state 13
+    incr_decr                      shift and go to state 14
+    type                           shift and go to state 15
+    factor                         shift and go to state 22
+
+state 99
+
+    (26) while_func -> WHILE LPAREN expression RPAREN LKEY . statement RKEY
+    (2) statement -> . statement instruction
+    (3) statement -> . instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignation
+    (6) instruction -> . write_func
+    (7) instruction -> . if_else_func
+    (8) instruction -> . if_func
+    (9) instruction -> . while_func
+    (10) instruction -> . for_func
+    (11) instruction -> . incr_decr
+    (12) declaration -> . type variable_list SEMICOLON
+    (21) assignation -> . IDENT ASSIGN expression SEMICOLON
+    (23) write_func -> . WRITE LPAREN expression RPAREN SEMICOLON
+    (24) if_else_func -> . IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY
+    (25) if_func -> . IF LPAREN expression RPAREN LKEY statement RKEY
+    (26) while_func -> . WHILE LPAREN expression RPAREN LKEY statement RKEY
+    (27) for_func -> . FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY
+    (28) incr_decr -> . factor PLUSPLUS SEMICOLON
+    (29) incr_decr -> . factor MINUSMINUS SEMICOLON
+    (13) type -> . INT
+    (14) type -> . FLOAT
+    (15) type -> . BOOL
+    (16) type -> . DOUBLE
+    (17) type -> . STRING
+    (18) type -> . CHAR
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 16
+    WRITE           shift and go to state 17
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    INT             shift and go to state 23
+    FLOAT           shift and go to state 24
+    BOOL            shift and go to state 25
+    DOUBLE          shift and go to state 26
+    STRING          shift and go to state 27
+    CHAR            shift and go to state 28
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    statement                      shift and go to state 103
+    instruction                    shift and go to state 6
+    declaration                    shift and go to state 7
+    assignation                    shift and go to state 8
+    write_func                     shift and go to state 9
+    if_else_func                   shift and go to state 10
+    if_func                        shift and go to state 11
+    while_func                     shift and go to state 12
+    for_func                       shift and go to state 13
+    incr_decr                      shift and go to state 14
+    type                           shift and go to state 15
+    factor                         shift and go to state 22
+
+state 100
+
+    (27) for_func -> FOR LPAREN assignation_for SEMICOLON expression . SEMICOLON incr_decr_for RPAREN LKEY statement RKEY
+    (32) expression -> expression . OR relational
+    (33) expression -> expression . AND relational
+
+    SEMICOLON       shift and go to state 104
+    OR              shift and go to state 60
+    AND             shift and go to state 61
+
+
+state 101
+
+    (22) assignation_for -> IDENT ASSIGN expression .
+    (32) expression -> expression . OR relational
+    (33) expression -> expression . AND relational
+
+    SEMICOLON       reduce using rule 22 (assignation_for -> IDENT ASSIGN expression .)
+    OR              shift and go to state 60
+    AND             shift and go to state 61
+
+
+state 102
+
+    (24) if_else_func -> IF LPAREN expression RPAREN LKEY statement . RKEY ELSE LKEY statement RKEY
+    (25) if_func -> IF LPAREN expression RPAREN LKEY statement . RKEY
+    (2) statement -> statement . instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignation
+    (6) instruction -> . write_func
+    (7) instruction -> . if_else_func
+    (8) instruction -> . if_func
+    (9) instruction -> . while_func
+    (10) instruction -> . for_func
+    (11) instruction -> . incr_decr
+    (12) declaration -> . type variable_list SEMICOLON
+    (21) assignation -> . IDENT ASSIGN expression SEMICOLON
+    (23) write_func -> . WRITE LPAREN expression RPAREN SEMICOLON
+    (24) if_else_func -> . IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY
+    (25) if_func -> . IF LPAREN expression RPAREN LKEY statement RKEY
+    (26) while_func -> . WHILE LPAREN expression RPAREN LKEY statement RKEY
+    (27) for_func -> . FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY
+    (28) incr_decr -> . factor PLUSPLUS SEMICOLON
+    (29) incr_decr -> . factor MINUSMINUS SEMICOLON
+    (13) type -> . INT
+    (14) type -> . FLOAT
+    (15) type -> . BOOL
+    (16) type -> . DOUBLE
+    (17) type -> . STRING
+    (18) type -> . CHAR
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    RKEY            shift and go to state 105
+    IDENT           shift and go to state 16
+    WRITE           shift and go to state 17
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    INT             shift and go to state 23
+    FLOAT           shift and go to state 24
+    BOOL            shift and go to state 25
+    DOUBLE          shift and go to state 26
+    STRING          shift and go to state 27
+    CHAR            shift and go to state 28
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    instruction                    shift and go to state 38
+    declaration                    shift and go to state 7
+    assignation                    shift and go to state 8
+    write_func                     shift and go to state 9
+    if_else_func                   shift and go to state 10
+    if_func                        shift and go to state 11
+    while_func                     shift and go to state 12
+    for_func                       shift and go to state 13
+    incr_decr                      shift and go to state 14
+    type                           shift and go to state 15
+    factor                         shift and go to state 22
+
+state 103
+
+    (26) while_func -> WHILE LPAREN expression RPAREN LKEY statement . RKEY
+    (2) statement -> statement . instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignation
+    (6) instruction -> . write_func
+    (7) instruction -> . if_else_func
+    (8) instruction -> . if_func
+    (9) instruction -> . while_func
+    (10) instruction -> . for_func
+    (11) instruction -> . incr_decr
+    (12) declaration -> . type variable_list SEMICOLON
+    (21) assignation -> . IDENT ASSIGN expression SEMICOLON
+    (23) write_func -> . WRITE LPAREN expression RPAREN SEMICOLON
+    (24) if_else_func -> . IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY
+    (25) if_func -> . IF LPAREN expression RPAREN LKEY statement RKEY
+    (26) while_func -> . WHILE LPAREN expression RPAREN LKEY statement RKEY
+    (27) for_func -> . FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY
+    (28) incr_decr -> . factor PLUSPLUS SEMICOLON
+    (29) incr_decr -> . factor MINUSMINUS SEMICOLON
+    (13) type -> . INT
+    (14) type -> . FLOAT
+    (15) type -> . BOOL
+    (16) type -> . DOUBLE
+    (17) type -> . STRING
+    (18) type -> . CHAR
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    RKEY            shift and go to state 106
+    IDENT           shift and go to state 16
+    WRITE           shift and go to state 17
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    INT             shift and go to state 23
+    FLOAT           shift and go to state 24
+    BOOL            shift and go to state 25
+    DOUBLE          shift and go to state 26
+    STRING          shift and go to state 27
+    CHAR            shift and go to state 28
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    instruction                    shift and go to state 38
+    declaration                    shift and go to state 7
+    assignation                    shift and go to state 8
+    write_func                     shift and go to state 9
+    if_else_func                   shift and go to state 10
+    if_func                        shift and go to state 11
+    while_func                     shift and go to state 12
+    for_func                       shift and go to state 13
+    incr_decr                      shift and go to state 14
+    type                           shift and go to state 15
+    factor                         shift and go to state 22
+
+state 104
+
+    (27) for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON . incr_decr_for RPAREN LKEY statement RKEY
+    (30) incr_decr_for -> . factor PLUSPLUS
+    (31) incr_decr_for -> . factor MINUSMINUS
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 48
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    CHAR            shift and go to state 49
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    incr_decr_for                  shift and go to state 107
+    factor                         shift and go to state 108
+
+state 105
+
+    (24) if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY . ELSE LKEY statement RKEY
+    (25) if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .
+
+    ELSE            shift and go to state 109
+    RKEY            reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    IDENT           reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    WRITE           reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    IF              reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    WHILE           reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    FOR             reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    INT             reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    FLOAT           reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    BOOL            reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    DOUBLE          reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    STRING          reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    CHAR            reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    INTNUMBER       reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    FLOATNUMBER     reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    DOUBLENUMBER    reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    BOOLVALUE       reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    STRINGCHAIN     reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    INTNEGATIVENUMBER reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    FLOATNEGATIVENUMBER reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    DOUBLENEGATIVENUMBER reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+    LPAREN          reduce using rule 25 (if_func -> IF LPAREN expression RPAREN LKEY statement RKEY .)
+
+
+state 106
+
+    (26) while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .
+
+    RKEY            reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    IDENT           reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    WRITE           reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    IF              reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    WHILE           reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    FOR             reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    INT             reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    FLOAT           reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    BOOL            reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    DOUBLE          reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    STRING          reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    CHAR            reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    INTNUMBER       reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    FLOATNUMBER     reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    DOUBLENUMBER    reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    BOOLVALUE       reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    STRINGCHAIN     reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    INTNEGATIVENUMBER reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    FLOATNEGATIVENUMBER reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    DOUBLENEGATIVENUMBER reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+    LPAREN          reduce using rule 26 (while_func -> WHILE LPAREN expression RPAREN LKEY statement RKEY .)
+
+
+state 107
+
+    (27) for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for . RPAREN LKEY statement RKEY
+
+    RPAREN          shift and go to state 110
+
+
+state 108
+
+    (30) incr_decr_for -> factor . PLUSPLUS
+    (31) incr_decr_for -> factor . MINUSMINUS
+
+    PLUSPLUS        shift and go to state 111
+    MINUSMINUS      shift and go to state 112
+
+
+state 109
+
+    (24) if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE . LKEY statement RKEY
+
+    LKEY            shift and go to state 113
+
+
+state 110
+
+    (27) for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN . LKEY statement RKEY
+
+    LKEY            shift and go to state 114
+
+
+state 111
+
+    (30) incr_decr_for -> factor PLUSPLUS .
+
+    RPAREN          reduce using rule 30 (incr_decr_for -> factor PLUSPLUS .)
+
+
+state 112
+
+    (31) incr_decr_for -> factor MINUSMINUS .
+
+    RPAREN          reduce using rule 31 (incr_decr_for -> factor MINUSMINUS .)
+
+
+state 113
+
+    (24) if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY . statement RKEY
+    (2) statement -> . statement instruction
+    (3) statement -> . instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignation
+    (6) instruction -> . write_func
+    (7) instruction -> . if_else_func
+    (8) instruction -> . if_func
+    (9) instruction -> . while_func
+    (10) instruction -> . for_func
+    (11) instruction -> . incr_decr
+    (12) declaration -> . type variable_list SEMICOLON
+    (21) assignation -> . IDENT ASSIGN expression SEMICOLON
+    (23) write_func -> . WRITE LPAREN expression RPAREN SEMICOLON
+    (24) if_else_func -> . IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY
+    (25) if_func -> . IF LPAREN expression RPAREN LKEY statement RKEY
+    (26) while_func -> . WHILE LPAREN expression RPAREN LKEY statement RKEY
+    (27) for_func -> . FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY
+    (28) incr_decr -> . factor PLUSPLUS SEMICOLON
+    (29) incr_decr -> . factor MINUSMINUS SEMICOLON
+    (13) type -> . INT
+    (14) type -> . FLOAT
+    (15) type -> . BOOL
+    (16) type -> . DOUBLE
+    (17) type -> . STRING
+    (18) type -> . CHAR
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 16
+    WRITE           shift and go to state 17
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    INT             shift and go to state 23
+    FLOAT           shift and go to state 24
+    BOOL            shift and go to state 25
+    DOUBLE          shift and go to state 26
+    STRING          shift and go to state 27
+    CHAR            shift and go to state 28
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    statement                      shift and go to state 115
+    instruction                    shift and go to state 6
+    declaration                    shift and go to state 7
+    assignation                    shift and go to state 8
+    write_func                     shift and go to state 9
+    if_else_func                   shift and go to state 10
+    if_func                        shift and go to state 11
+    while_func                     shift and go to state 12
+    for_func                       shift and go to state 13
+    incr_decr                      shift and go to state 14
+    type                           shift and go to state 15
+    factor                         shift and go to state 22
+
+state 114
+
+    (27) for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY . statement RKEY
+    (2) statement -> . statement instruction
+    (3) statement -> . instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignation
+    (6) instruction -> . write_func
+    (7) instruction -> . if_else_func
+    (8) instruction -> . if_func
+    (9) instruction -> . while_func
+    (10) instruction -> . for_func
+    (11) instruction -> . incr_decr
+    (12) declaration -> . type variable_list SEMICOLON
+    (21) assignation -> . IDENT ASSIGN expression SEMICOLON
+    (23) write_func -> . WRITE LPAREN expression RPAREN SEMICOLON
+    (24) if_else_func -> . IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY
+    (25) if_func -> . IF LPAREN expression RPAREN LKEY statement RKEY
+    (26) while_func -> . WHILE LPAREN expression RPAREN LKEY statement RKEY
+    (27) for_func -> . FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY
+    (28) incr_decr -> . factor PLUSPLUS SEMICOLON
+    (29) incr_decr -> . factor MINUSMINUS SEMICOLON
+    (13) type -> . INT
+    (14) type -> . FLOAT
+    (15) type -> . BOOL
+    (16) type -> . DOUBLE
+    (17) type -> . STRING
+    (18) type -> . CHAR
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    IDENT           shift and go to state 16
+    WRITE           shift and go to state 17
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    INT             shift and go to state 23
+    FLOAT           shift and go to state 24
+    BOOL            shift and go to state 25
+    DOUBLE          shift and go to state 26
+    STRING          shift and go to state 27
+    CHAR            shift and go to state 28
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    statement                      shift and go to state 116
+    instruction                    shift and go to state 6
+    declaration                    shift and go to state 7
+    assignation                    shift and go to state 8
+    write_func                     shift and go to state 9
+    if_else_func                   shift and go to state 10
+    if_func                        shift and go to state 11
+    while_func                     shift and go to state 12
+    for_func                       shift and go to state 13
+    incr_decr                      shift and go to state 14
+    type                           shift and go to state 15
+    factor                         shift and go to state 22
+
+state 115
+
+    (24) if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement . RKEY
+    (2) statement -> statement . instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignation
+    (6) instruction -> . write_func
+    (7) instruction -> . if_else_func
+    (8) instruction -> . if_func
+    (9) instruction -> . while_func
+    (10) instruction -> . for_func
+    (11) instruction -> . incr_decr
+    (12) declaration -> . type variable_list SEMICOLON
+    (21) assignation -> . IDENT ASSIGN expression SEMICOLON
+    (23) write_func -> . WRITE LPAREN expression RPAREN SEMICOLON
+    (24) if_else_func -> . IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY
+    (25) if_func -> . IF LPAREN expression RPAREN LKEY statement RKEY
+    (26) while_func -> . WHILE LPAREN expression RPAREN LKEY statement RKEY
+    (27) for_func -> . FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY
+    (28) incr_decr -> . factor PLUSPLUS SEMICOLON
+    (29) incr_decr -> . factor MINUSMINUS SEMICOLON
+    (13) type -> . INT
+    (14) type -> . FLOAT
+    (15) type -> . BOOL
+    (16) type -> . DOUBLE
+    (17) type -> . STRING
+    (18) type -> . CHAR
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    RKEY            shift and go to state 117
+    IDENT           shift and go to state 16
+    WRITE           shift and go to state 17
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    INT             shift and go to state 23
+    FLOAT           shift and go to state 24
+    BOOL            shift and go to state 25
+    DOUBLE          shift and go to state 26
+    STRING          shift and go to state 27
+    CHAR            shift and go to state 28
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    instruction                    shift and go to state 38
+    declaration                    shift and go to state 7
+    assignation                    shift and go to state 8
+    write_func                     shift and go to state 9
+    if_else_func                   shift and go to state 10
+    if_func                        shift and go to state 11
+    while_func                     shift and go to state 12
+    for_func                       shift and go to state 13
+    incr_decr                      shift and go to state 14
+    type                           shift and go to state 15
+    factor                         shift and go to state 22
+
+state 116
+
+    (27) for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement . RKEY
+    (2) statement -> statement . instruction
+    (4) instruction -> . declaration
+    (5) instruction -> . assignation
+    (6) instruction -> . write_func
+    (7) instruction -> . if_else_func
+    (8) instruction -> . if_func
+    (9) instruction -> . while_func
+    (10) instruction -> . for_func
+    (11) instruction -> . incr_decr
+    (12) declaration -> . type variable_list SEMICOLON
+    (21) assignation -> . IDENT ASSIGN expression SEMICOLON
+    (23) write_func -> . WRITE LPAREN expression RPAREN SEMICOLON
+    (24) if_else_func -> . IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY
+    (25) if_func -> . IF LPAREN expression RPAREN LKEY statement RKEY
+    (26) while_func -> . WHILE LPAREN expression RPAREN LKEY statement RKEY
+    (27) for_func -> . FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY
+    (28) incr_decr -> . factor PLUSPLUS SEMICOLON
+    (29) incr_decr -> . factor MINUSMINUS SEMICOLON
+    (13) type -> . INT
+    (14) type -> . FLOAT
+    (15) type -> . BOOL
+    (16) type -> . DOUBLE
+    (17) type -> . STRING
+    (18) type -> . CHAR
+    (48) factor -> . IDENT
+    (49) factor -> . INTNUMBER
+    (50) factor -> . FLOATNUMBER
+    (51) factor -> . DOUBLENUMBER
+    (52) factor -> . BOOLVALUE
+    (53) factor -> . STRINGCHAIN
+    (54) factor -> . CHAR
+    (55) factor -> . INTNEGATIVENUMBER
+    (56) factor -> . FLOATNEGATIVENUMBER
+    (57) factor -> . DOUBLENEGATIVENUMBER
+    (58) factor -> . LPAREN expression RPAREN
+
+    RKEY            shift and go to state 118
+    IDENT           shift and go to state 16
+    WRITE           shift and go to state 17
+    IF              shift and go to state 19
+    WHILE           shift and go to state 20
+    FOR             shift and go to state 21
+    INT             shift and go to state 23
+    FLOAT           shift and go to state 24
+    BOOL            shift and go to state 25
+    DOUBLE          shift and go to state 26
+    STRING          shift and go to state 27
+    CHAR            shift and go to state 28
+    INTNUMBER       shift and go to state 29
+    FLOATNUMBER     shift and go to state 30
+    DOUBLENUMBER    shift and go to state 31
+    BOOLVALUE       shift and go to state 32
+    STRINGCHAIN     shift and go to state 33
+    INTNEGATIVENUMBER shift and go to state 34
+    FLOATNEGATIVENUMBER shift and go to state 35
+    DOUBLENEGATIVENUMBER shift and go to state 36
+    LPAREN          shift and go to state 18
+
+    instruction                    shift and go to state 38
+    declaration                    shift and go to state 7
+    assignation                    shift and go to state 8
+    write_func                     shift and go to state 9
+    if_else_func                   shift and go to state 10
+    if_func                        shift and go to state 11
+    while_func                     shift and go to state 12
+    for_func                       shift and go to state 13
+    incr_decr                      shift and go to state 14
+    type                           shift and go to state 15
+    factor                         shift and go to state 22
+
+state 117
+
+    (24) if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .
+
+    RKEY            reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    IDENT           reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    WRITE           reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    IF              reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    WHILE           reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    FOR             reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    INT             reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    FLOAT           reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    BOOL            reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    DOUBLE          reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    STRING          reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    CHAR            reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    INTNUMBER       reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    FLOATNUMBER     reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    DOUBLENUMBER    reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    BOOLVALUE       reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    STRINGCHAIN     reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    INTNEGATIVENUMBER reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    FLOATNEGATIVENUMBER reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    DOUBLENEGATIVENUMBER reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+    LPAREN          reduce using rule 24 (if_else_func -> IF LPAREN expression RPAREN LKEY statement RKEY ELSE LKEY statement RKEY .)
+
+
+state 118
+
+    (27) for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .
+
+    RKEY            reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    IDENT           reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    WRITE           reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    IF              reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    WHILE           reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    FOR             reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    INT             reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    FLOAT           reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    BOOL            reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    DOUBLE          reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    STRING          reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    CHAR            reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    INTNUMBER       reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    FLOATNUMBER     reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    DOUBLENUMBER    reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    BOOLVALUE       reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    STRINGCHAIN     reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    INTNEGATIVENUMBER reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    FLOATNEGATIVENUMBER reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    DOUBLENEGATIVENUMBER reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+    LPAREN          reduce using rule 27 (for_func -> FOR LPAREN assignation_for SEMICOLON expression SEMICOLON incr_decr_for RPAREN LKEY statement RKEY .)
+

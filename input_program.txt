@@ -1,0 +1,50 @@
+program main{
+	int i, n, f, x, z;	
+	int a;
+	int o, hola;
+	bool b;
+	double k;
+	string q;
+	char c;
+	x = 3;
+	i = 1;	
+	f = 3;
+	a = -3;
+	b = false;
+	k = -6.5;
+	z = 3;
+	q = "hola";
+	c = 'a';
+
+	while ( 4 == 1 || 3 < 2)
+    {
+		write("Hola");
+		while(i <= f){
+			write("Xd");
+			i++;
+		}
+	    k--;
+    }
+
+	for (x=0; x <= 5 && a < 0; x++)
+	{
+		n = x + f;
+		write("For1");
+		b = false;
+		for(i = 0; i < 3; i++){
+			write(i);
+		}
+	}
+
+	if ( 2 < 1 || 2 < 1) 
+	{
+		n = z + f;
+		write(n);
+	}
+
+    write(x);
+	write(q);
+	write(a * 3);
+	write(k);
+
+}
